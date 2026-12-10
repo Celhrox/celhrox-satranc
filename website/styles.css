@@ -1,0 +1,418 @@
+/* =========================================================
+   CELHROX SATRANÇ - AHŞAP TEMALI ÖZEL KULÜP SIDEBAR CSS
+   ========================================================= */
+
+:root {
+  --wood-darkest: #120b07;
+  --wood-dark: #1d120b;
+  --wood-panel: rgba(34, 21, 13, 0.94);
+  --wood-card: #291910;
+  --wood-hover: #382316;
+  --gold-main: #d4a359;
+  --gold-bright: #f0c97d;
+  --gold-glow: rgba(212, 163, 89, 0.35);
+  --text-light: #f3e5cf;
+  --text-muted: #b99974;
+  --border-wood: rgba(212, 163, 89, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-light);
+  background-color: var(--wood-darkest);
+  /* Ahşap damarı hissi veren sıcak katmanlı arka plan */
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(212, 163, 89, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(139, 90, 43, 0.16), transparent 50%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 220, 170, 0.015) 0px,
+      rgba(255, 220, 170, 0.015) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+  padding: 18px 12px 90px;
+  transition: background 0.35s ease;
+}
+
+/* Arka Plan Sadeleştirme Modu (Rehber Bölüm 14) */
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at top center, rgba(240, 201, 125, 0.12), transparent 60%);
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+body.background-masked {
+  background: #140c08;
+}
+
+body.background-masked .ambient-background {
+  opacity: 0;
+}
+
+/* Ana Sidebar / Pano Çerçevesi (Rehber Bölüm 05) */
+.dashboard {
+  width: min(380px, calc(100% - 16px));
+  margin: 0 auto;
+  background: var(--wood-panel);
+  border: 2px solid var(--gold-main);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.75),
+    0 0 22px var(--gold-glow),
+    inset 0 1px 0 rgba(255, 228, 181, 0.15);
+}
+
+/* Üst Kulüp Başlığı */
+.club-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border-wood);
+}
+
+.club-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  border: 2px solid var(--gold-main);
+  background: linear-gradient(145deg, #3b2416, #1a0f08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 14px var(--gold-glow);
+  flex-shrink: 0;
+}
+
+.club-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.club-title h1 {
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.club-title p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Menü Listesi (2. Görseldeki Dikey Sidebar Düzeni) */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.nav-item .icon {
+  width: 22px;
+  text-align: center;
+  color: var(--gold-main);
+  font-size: 1.05rem;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: linear-gradient(90deg, rgba(212, 163, 89, 0.22), rgba(56, 35, 22, 0.65));
+  border-color: var(--border-wood);
+  border-left: 3px solid var(--gold-bright);
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Sosyal / Hızlı Bilgi Kutusu */
+.quick-links {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--wood-card);
+  border: 1px solid var(--border-wood);
+  border-radius: 12px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.quick-links strong {
+  color: var(--gold-bright);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.quick-links a {
+  color: var(--gold-main);
+  text-decoration: none;
+}
+
+.quick-links a:hover {
+  text-decoration: underline;
+}
+
+/* Müzik Çalar Kartı (2. Görseldeki Alt Bölüm) */
+.music-card {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #24160e, #160d08);
+  border: 1px solid var(--border-wood);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: inset 0 1px 0 rgba(240, 201, 125, 0.1);
+}
+
+.music-cover {
+  width: 58px;
+  height: 58px;
+  border-radius: 10px;
+  border: 1px solid var(--gold-main);
+  background: radial-gradient(circle, #4a2e1b, #1c1009);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.music-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--gold-main);
+}
+
+.track-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 2px 0 8px;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-controls button {
+  background: var(--wood-hover);
+  border: 1px solid var(--border-wood);
+  color: var(--gold-bright);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.music-controls button.play-btn {
+  background: var(--gold-main);
+  color: #1a0f08;
+  font-weight: bold;
+}
+
+.music-controls button:hover {
+  transform: scale(1.08);
+  background: var(--gold-bright);
+  color: #1a0f08;
+}
+
+.audio-fallback {
+  margin-top: 8px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--gold-main);
+  background: rgba(212, 163, 89, 0.15);
+  color: var(--gold-bright);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Yüzen Araç Kutusu (Rehber Bölüm 11-12 - Ahşap/Altın Uyarlama) */
+.tool-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1002;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-bright);
+  background: linear-gradient(145deg, #4b2f1d, #1e120a);
+  color: var(--gold-bright);
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.7), 0 0 12px var(--gold-glow);
+  transition: transform 0.2s ease;
+}
+
+.tool-toggle:hover {
+  transform: rotate(25deg) scale(1.06);
+}
+
+.tool-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 80px;
+  z-index: 1001;
+  width: min(240px, calc(100vw - 36px));
+  padding: 10px;
+  border: 1px solid var(--gold-main);
+  border-radius: 16px;
+  background: rgba(24, 14, 9, 0.97);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+}
+
+.tool-panel button {
+  display: block;
+  width: 100%;
+  padding: 10px 13px;
+  margin: 5px 0;
+  border: 1px solid rgba(212, 163, 89, 0.2);
+  border-radius: 10px;
+  background: rgba(58, 36, 22, 0.7);
+  color: var(--text-light);
+  text-align: left;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.tool-panel button:hover {
+  background: rgba(212, 163, 89, 0.28);
+  border-color: var(--gold-bright);
+}
+
+/* Durum Bildirimi */
+.tool-message {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  z-index: 1003;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(29, 18, 11, 0.95);
+  border: 1px solid var(--gold-main);
+  color: var(--gold-bright);
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.tool-message.visible {
+  opacity: 1;
+}
+
+/* Altın Işık Tarayıcı Efekti (Rehber Bölüm 17) */
+.scan-line {
+  position: fixed;
+  left: 0;
+  top: -16px;
+  z-index: 999;
+  width: 100%;
+  height: 6px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--gold-main), #fff6dc, var(--gold-main), transparent);
+  box-shadow: 0 0 14px var(--gold-bright), 0 0 32px rgba(212, 163, 89, 0.65);
+}
+
+.scan-line.active {
+  animation: scanSweep 1.6s linear 1 forwards;
+}
+
+@keyframes scanSweep {
+  0% { opacity: 0; transform: translateY(0); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(calc(100vh + 30px)); }
+}
+
+/* Kutlama Konfeti Katmanı (Rehber Bölüm 18) */
+.celebration-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -30px;
+  width: 10px;
+  height: 18px;
+  border-radius: 3px;
+  animation: confettiFall var(--fall-time) linear forwards;
+}
+
+@keyframes confettiFall {
+  from {
+    transform: translate3d(0, -20px, 0) rotate(0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100vh + 60px), 0) rotate(900deg);
+    opacity: 0.2;
+  }
+}
+
+/* Erişilebilirlik: Hareket Hassasiyeti (Rehber Bölüm 19) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

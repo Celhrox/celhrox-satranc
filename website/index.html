@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celhrox Satranç</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="ambient-background"></div>
+
+  <main class="dashboard">
+    <header class="club-header">
+      <div class="club-badge">
+        <img src="assets/club-logo.png" alt="Celhrox Satranç Logosu">
+      </div>
+      <div class="club-title">
+        <h1>CELHROX SATRANÇ</h1>
+        <p>Celhrox Topluluğu • Türkiye</p>
+      </div>
+    </header>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active"><span class="icon">🏠</span> Hoş Geldiniz</a>
+      <a href="#" class="nav-item"><span class="icon">ℹ️</span> Kulüp Hakkında</a>
+      <a href="#" class="nav-item"><span class="icon">📢</span> Duyurular</a>
+      <a href="#" class="nav-item"><span class="icon">📅</span> Kulüp Etkinlikleri</a>
+      <a href="#" class="nav-item"><span class="icon">⚔️</span> Günlük Maçlar</a>
+      <a href="#" class="nav-item"><span class="icon">👥</span> Üyeler</a>
+      <a href="#" class="nav-item"><span class="icon">🏆</span> Turnuvalar</a>
+      <a href="#" class="nav-item"><span class="icon">💬</span> Forumlar & Notlar</a>
+      <a href="#" class="nav-item"><span class="icon">📊</span> Liderlik Tablosu</a>
+    </nav>
+
+    <section class="quick-links">
+      <strong>📌 Hızlı Bilgiler</strong>
+      <div>📺 YouTube: <a href="https://www.youtube.com/@CelhroxSatranç" target="_blank">@CelhroxSatranç</a></div>
+      <div>👑 Tek kuralımız: Saygılı olmak ve oyunun tadını çıkarmak.</div>
+    </section>
+
+    <section class="music-card">
+      <div class="music-cover">🎵</div>
+      <div class="music-info">
+        <div class="music-label">Kulüp Müziği</div>
+        <div class="track-title">Yakında eklenecek</div>
+        <div style="font-size: 0.78rem; color: var(--text-muted);">
+          Ahşap temalı özel çalma listesi hazırlanıyor...
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button id="toolToggle" class="tool-toggle" type="button" aria-label="Araç kutusunu aç" aria-expanded="false">⚙️</button>
+  <div id="toolPanel" class="tool-panel" hidden>
+    <button type="button" data-tool="background">◐ Arka Planı Sadeleştir</button>
+    <button type="button" data-tool="copy">🔗 Kulüp Linkini Kopyala</button>
+    <button type="button" data-tool="scan">➖ Tarayıcı Efekti</button>
+    <button type="button" data-tool="up">▲ Yukarı Çık</button>
+    <button type="button" data-tool="down">▼ Aşağı İn</button>
+    <button type="button" data-tool="celebrate">🎉 Kutlama!</button>
+  </div>
+  <div id="scanLine" class="scan-line"></div>
+  <div id="celebrationLayer" class="celebration-layer"></div>
+  <div id="toolMessage" class="tool-message" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
